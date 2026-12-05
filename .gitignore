@@ -3,3 +3,6 @@ data/*
 !data/.htaccess
 uploads/*
 !uploads/.htaccess
+
+# Ảnh gốc gửi qua WhatsApp — bản đã nén nằm trong assets/
+WhatsApp Image *

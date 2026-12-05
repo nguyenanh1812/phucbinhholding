@@ -182,6 +182,32 @@ function sec_title(string $title, string $more = '', string $href = ''): void {
       <article class="icard reveal"><span class="icard__ic"><svg class="ic"><use href="#i-cup"/></svg></span><h3>Hương vị tự nhiên</h3><p>Ly trà sữa có hương và màu sắc nguồn gốc tự nhiên.</p></article>
     </div>
   </div>
+
+  <div class="wrap event">
+    <header class="event__head reveal">
+      <p class="event__tag">Hoạt động cộng đồng · 23/11/2026</p>
+      <h3>Lễ phát động Ngày Cộng đồng lần thứ nhất &amp; ra mắt chương trình “Người gần nhất”</h3>
+      <p>Phúc Bình Holding tham dự lễ phát động chào mừng kỷ niệm 80 năm Ngày thành lập Hội Chữ thập đỏ Việt Nam (23/11/1946 – 23/11/2026). <em>“Gần để thấu hiểu – Gọi để kết nối – Giúp để lan tỏa nhân ái.”</em></p>
+    </header>
+    <div class="event__grid">
+      <?php
+      $photos = [
+        ['ky-ket', 'Lễ ký kết chương trình phối hợp giữa Hội Chữ thập đỏ Việt Nam với Bộ Nông nghiệp và Môi trường, Bộ Giáo dục và Đào tạo'],
+        ['khoi-dong', 'Khởi động mạng lưới “Người gần nhất”'],
+        ['tap-the', 'Ảnh lưu niệm tại lễ phát động'],
+        ['ep-tim', 'Thực hành mô phỏng kỹ thuật ép tim ngoài lồng ngực'],
+        ['giao-luu', 'Giao lưu bên lề sự kiện'],
+      ];
+      foreach ($photos as $i => [$f, $cap]): ?>
+      <figure class="event__item<?= $i === 0 ? ' event__item--big' : '' ?> reveal">
+        <a href="<?= e(url('assets/cong-dong/' . $f . '.jpg')) ?>" data-lightbox="cong-dong" data-caption="<?= e($cap) ?>">
+          <img src="<?= e(url('assets/cong-dong/' . $f . '.jpg')) ?>" alt="<?= e($cap) ?>" loading="lazy">
+        </a>
+        <figcaption><?= e($cap) ?></figcaption>
+      </figure>
+      <?php endforeach; ?>
+    </div>
+  </div>
 </section>
 
 <!-- LIÊN HỆ -->
