@@ -1,7 +1,7 @@
 <?php
 return [
     'site_name'   => 'Phúc Bình Holding',
-    'tagline'     => 'Dẫn lối từ đồng ruộng đến sức khỏe tế bào',
+    'tagline'     => 'Dẫn lối từ vườn đến sức khỏe tế bào',
     'description' => 'Phúc Bình Holding — hệ sinh thái dinh dưỡng công nghệ Quang Sinh, 100% thực vật, thuận tự nhiên. Sản phẩm GAI.A Daily, GAI.A Healthy, GAI.A Kid.',
     'og_image'    => 'assets/he-sinh-thai.jpg',
     'timezone'    => 'Asia/Ho_Chi_Minh',

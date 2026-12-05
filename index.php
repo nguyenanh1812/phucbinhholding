@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/app/bootstrap.php';
+$isHome = true;
 $page = ['title' => null, 'description' => cfg('description')];
 $latest = published_posts(3);
 $sent = flash('contact_ok');

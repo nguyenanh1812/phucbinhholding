@@ -6,6 +6,7 @@ $pages = max(1, (int)ceil($total / $per));
 $cur = min($pages, max(1, (int)($_GET['trang'] ?? 1)));
 $posts = published_posts($per, ($cur - 1) * $per);
 $page = ['title' => 'Tin tức', 'description' => 'Tin tức và hoạt động của ' . cfg('site_name')];
+$navActive = 'news';
 require ROOT . '/app/theme/header.php';
 ?>
 <section class="section page-head">
