@@ -1,0 +1,11 @@
+Options -Indexes
+DirectoryIndex index.php
+RewriteEngine On
+# Nếu web nằm trong thư mục con, sửa RewriteBase và 'base' trong app/config.php
+RewriteBase /
+RewriteRule ^(app|data)(/|$) - [F,L]
+RewriteRule ^tin-tuc/?$ tin-tuc.php [L,QSA]
+RewriteRule ^tin-tuc/([a-z0-9-]+)/?$ bai-viet.php?slug=$1 [L,QSA]
+<FilesMatch "^(router\.php|\.git.*|\.user\.ini|README\.md|HUONG-DAN\.md)$">
+  Require all denied
+</FilesMatch>

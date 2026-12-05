@@ -1,6 +1,3 @@
----
-layout: home
----
 <!-- HERO -->
 <section class="hero">
   <div class="wrap hero__in">
@@ -20,7 +17,7 @@ layout: home
     </div>
     <figure class="hero__img reveal">
       <div class="frame">
-        <img src="assets/he-sinh-thai.jpg" alt="Hệ sinh thái dinh dưỡng Phúc Bình: từ hạt giống, mầm cây đến sản phẩm">
+        <img src="<?= e(url('assets/he-sinh-thai.jpg')) ?>" alt="Hệ sinh thái dinh dưỡng Phúc Bình: từ hạt giống, mầm cây đến sản phẩm">
       </div>
       <figcaption class="stamp">Từ hạt giống<br>đến tế bào</figcaption>
     </figure>
@@ -134,7 +131,7 @@ layout: home
 <!-- STORY -->
 <section class="story">
   <div class="wrap story__in">
-    <figure class="story__img reveal"><img src="assets/gia-dinh.jpg" alt="Gia đình vui vẻ giữa cánh đồng xanh"></figure>
+    <figure class="story__img reveal"><img src="<?= e(url('assets/gia-dinh.jpg')) ?>" alt="Gia đình vui vẻ giữa cánh đồng xanh"></figure>
     <div class="story__text reveal">
       <p class="eyebrow">Chủ động chăm sóc sức khỏe</p>
       <h2>Vì một cộng đồng khỏe mạnh bằng trí tuệ thảo dược Việt</h2>
@@ -166,8 +163,7 @@ layout: home
 </section>
 
 <!-- TIN TỨC -->
-{% assign posts = site.posts | slice: 0, 3 %}
-{% if posts.size > 0 %}
+<?php if ($latest): ?>
 <section class="section news" id="tin-tuc">
   <div class="wrap">
     <header class="sec-head news__head reveal">
@@ -175,14 +171,14 @@ layout: home
         <p class="eyebrow">Tin tức</p>
         <h2>Bài viết mới</h2>
       </div>
-      <a class="link" href="{{ '/tin-tuc/' | relative_url }}">Xem tất cả →</a>
+      <a class="link" href="<?= e(url('tin-tuc/')) ?>">Xem tất cả →</a>
     </header>
     <div class="posts">
-      {% for post in posts %}{% include post-card.html post=post %}{% endfor %}
+      <?php foreach ($latest as $p) require ROOT . '/app/theme/post-card.php'; ?>
     </div>
   </div>
 </section>
-{% endif %}
+<?php endif; ?>
 
 <!-- LIÊN HỆ -->
 <section class="contact" id="lien-he">
@@ -198,13 +194,16 @@ layout: home
         <li><b>Email</b> Đang cập nhật</li>
       </ul>
     </div>
-    <form class="form reveal" onsubmit="event.preventDefault(); this.classList.add('sent');">
+    <form class="form reveal" method="post" action="<?= e(url('lien-he.php')) ?>">
+      <?= csrf_field() ?>
+      <?php if ($sent): ?><p class="form-alert ok">✓ Cảm ơn bạn! Lời nhắn đã được gửi, chúng tôi sẽ liên hệ sớm.</p><?php endif; ?>
+      <?php if ($err): ?><p class="form-alert err"><?= e($err) ?></p><?php endif; ?>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <label>Họ và tên<input required name="name" autocomplete="name"></label>
       <label>Số điện thoại<input required name="phone" type="tel" autocomplete="tel"></label>
       <label>Bạn quan tâm<select name="topic"><option>Sản phẩm GAI.A</option><option>Hợp tác phân phối</option><option>Không gian cộng đồng</option><option>Khác</option></select></label>
-      <label>Lời nhắn<textarea name="msg" rows="3"></textarea></label>
+      <label>Lời nhắn<textarea name="message" rows="3"></textarea></label>
       <button class="btn" type="submit">Gửi lời nhắn</button>
-      <p class="form__ok">Cảm ơn bạn! Chúng tôi sẽ liên hệ sớm.</p>
     </form>
   </div>
 </section>

@@ -1,31 +1,43 @@
 # Website Phúc Bình Holding
 
-Web tĩnh chạy bằng Jekyll trên GitHub Pages, quản trị bài viết bằng [Sveltia CMS](https://github.com/sveltia/sveltia-cms).
+PHP 8.1+ và SQLite, không cần tạo database riêng. Trang quản trị nằm ở `/admin`.
 
-- Web: https://nguyenanh1812.github.io/phucbinhholding/
-- Trang quản trị: https://nguyenanh1812.github.io/phucbinhholding/admin/
+## Cấu trúc
 
-## Đăng bài
+| Thư mục / file | Nội dung |
+|---|---|
+| `index.php`, `tin-tuc.php`, `bai-viet.php`, `lien-he.php` | Các trang công khai |
+| `admin/` | Trang quản trị: bài viết, tin nhắn liên hệ, tài khoản |
+| `app/config.php` | Tên web, chuyên mục, email nhận thông báo |
+| `app/theme/` | Giao diện: header, footer, trang chủ |
+| `assets/` | CSS, JS, ảnh của giao diện |
+| `data/` | **Dữ liệu**: `site.sqlite` (bài viết, tin nhắn, tài khoản). Không đưa lên git |
+| `uploads/` | **Ảnh tải lên** từ trang quản trị. Không đưa lên git |
 
-1. Vào trang quản trị, chọn **Sign in with Token**, dán GitHub token (xem bên dưới).
-2. **Bài viết → New**: điền tiêu đề, ngày, chuyên mục, ảnh bìa, tóm tắt, nội dung. Ảnh kéo thả trực tiếp vào ô nội dung được.
-3. Bấm **Save**. Bài được lưu vào repo, khoảng 1 phút sau hiện trên web ở mục Tin tức và trang chủ (3 bài mới nhất).
+## Chạy thử trên máy
 
-Bài đặt ngày trong tương lai sẽ chưa hiện cho tới khi web build lại sau ngày đó.
+```bash
+php -d upload_max_filesize=16M -d post_max_size=20M -S 127.0.0.1:5501 router.php
+```
 
-## Tạo token cho người đăng bài
+Mở http://127.0.0.1:5501, trang quản trị ở http://127.0.0.1:5501/admin
 
-Người đăng bài cần tài khoản GitHub được mời vào repo (Settings → Collaborators), rồi tạo token:
+## Đưa lên hosting Mắt Bão (Premium Cloud Hosting)
 
-1. GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token.
-2. Repository access: **Only select repositories** → chọn `nguyenanh1812/phucbinhholding`.
-3. Permissions → Repository permissions → **Contents: Read and write**.
-4. Copy token, dán vào trang quản trị. Token chỉ lưu trên trình duyệt của người đó.
+1. Trong bảng điều khiển (Plesk/DirectAdmin), chọn **PHP 8.1 trở lên** cho tên miền `phucbinhholding.com`.
+2. Tải **toàn bộ** thư mục này lên thư mục gốc của tên miền (`httpdocs` hoặc `public_html`) bằng File Manager hoặc FTP, **trừ** nội dung trong `data/` và `uploads/` (chỉ giữ file `.htaccess` trong 2 thư mục này). Nhớ bật hiện file ẩn để không sót `.htaccess` và `.user.ini`.
+3. Bảo đảm `data/` và `uploads/` **ghi được** (quyền 755; nếu báo lỗi thì 775).
+4. Bật **SSL miễn phí (Let's Encrypt)** và chuyển hướng HTTPS trong bảng điều khiển.
+5. Mở `https://phucbinhholding.com/admin`. Trang **Cài đặt lần đầu** hiện ra và tạo file `data/SETUP_KEY`. Mở file đó trong File Manager để lấy mã, rồi tạo tài khoản quản trị. File mã tự xoá sau khi tạo xong.
+6. Vào **Tài khoản → Thêm người quản trị** để tạo tài khoản cho người đăng bài.
+7. Kiểm tra: `https://phucbinhholding.com/data/site.sqlite` phải báo **403 Forbidden**.
 
-## Gắn tên miền phucbinhholding.com
+Muốn nhận email khi có người gửi form liên hệ: điền `notify_email` trong `app/config.php`. Có thể dùng luôn email theo hosting, ví dụ `lienhe@phucbinhholding.com`.
 
-1. Ở nhà cung cấp tên miền, trỏ DNS:
-   - 4 bản ghi **A** cho `@`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
-   - 1 bản ghi **CNAME** cho `www` → `nguyenanh1812.github.io`
-2. Repo → Settings → Pages → Custom domain: `phucbinhholding.com`, bật **Enforce HTTPS**.
-3. Trong `_config.yml` đổi `url: "https://phucbinhholding.com"` và `baseurl: ""`.
+## Cập nhật code về sau
+
+Chỉ tải đè các file code. **Không bao giờ ghi đè hay xoá `data/` và `uploads/`** trên hosting, vì đó là bài viết và ảnh thật.
+
+## Sao lưu
+
+Hosting có sao lưu tự động. Muốn chủ động thì định kỳ tải về `data/site.sqlite` và thư mục `uploads/`, hai thứ này là toàn bộ nội dung web.

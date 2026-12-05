@@ -233,3 +233,13 @@ blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(1.25rem,2.
 @media (min-width:861px) and (max-width:1024px){.posts{grid-template-columns:1fr 1fr}}
 
 @media (min-width:861px) and (max-width:1120px){.nav__links{gap:1.1rem}.nav__links a{font-size:.88rem}}
+
+/* ===== PHP: form, phân trang, nháp ===== */
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.form-alert{padding:.8rem 1rem;border-radius:10px;font-weight:500;font-size:.95rem}
+.form-alert.ok{background:#e6f2e1;color:#2c5a2a}
+.form-alert.err{background:#fbe9e2;color:#8a3b22}
+.pager{display:flex;gap:.5rem;justify-content:center;margin-top:3rem}
+.pager a{min-width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:#fff}
+.pager a.is-cur{background:var(--b-head);color:#fff;border-color:var(--b-head)}
+.draft-note{display:inline-block;margin-top:1rem;background:#fdf1d6;color:#7a5410;padding:.35rem .8rem;border-radius:8px;font-size:.85rem;font-weight:600}
