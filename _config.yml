@@ -1,0 +1,16 @@
+title: "Phúc Bình Holding"
+tagline: "Dẫn lối từ đồng ruộng đến sức khỏe tế bào"
+description: "Phúc Bình Holding — hệ sinh thái dinh dưỡng công nghệ Quang Sinh, 100% thực vật, thuận tự nhiên. Sản phẩm GAI.A Daily, GAI.A Healthy, GAI.A Kid."
+lang: vi
+timezone: Asia/Ho_Chi_Minh
+# Đang chạy ở https://nguyenanh1812.github.io/phucbinhholding/
+# Khi gắn tên miền riêng (.com): đổi url thành https://phucbinhholding.com và baseurl thành ""
+url: "https://nguyenanh1812.github.io"
+baseurl: "/phucbinhholding"
+permalink: /tin-tuc/:title/
+markdown: kramdown
+future: false
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+exclude: [README.md, HUONG-DAN.md, .gitignore]

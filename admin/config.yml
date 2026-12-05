@@ -1,0 +1,47 @@
+# Trang quản trị: <địa chỉ web>/admin/
+# Đăng nhập: "Sign in with Token" bằng GitHub token có quyền ghi vào repo này (xem HUONG-DAN.md)
+backend:
+  name: github
+  repo: nguyenanh1812/phucbinhholding
+  branch: main
+  commit_messages:
+    create: "Thêm bài: {{slug}}"
+    update: "Sửa bài: {{slug}}"
+    delete: "Xoá bài: {{slug}}"
+    uploadMedia: "Tải ảnh: {{path}}"
+    deleteMedia: "Xoá ảnh: {{path}}"
+
+locale: vi
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: posts
+    label: Bài viết
+    label_singular: Bài viết
+    folder: _posts
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} · {{date | date('DD/MM/YYYY')}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: Tiêu đề, name: title, widget: string }
+      - { label: Ngày đăng, name: date, widget: datetime, format: "YYYY-MM-DD HH:mm:ss ZZ", hint: "Bài đặt ngày trong tương lai sẽ chưa hiện lên web" }
+      - label: Chuyên mục
+        name: category
+        widget: select
+        required: false
+        options:
+          - Tin công ty
+          - Sản phẩm
+          - Sức khỏe
+          - Cộng đồng
+          - Sự kiện
+      - { label: Ảnh bìa, name: image, widget: image, required: false }
+      - { label: Tóm tắt, name: description, widget: text, required: false, hint: "1–2 câu, hiện ở danh sách bài và khi chia sẻ" }
+      - { label: Nội dung, name: body, widget: markdown }
