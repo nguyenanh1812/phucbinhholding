@@ -17,10 +17,10 @@
       <a href="<?= e(url('/')) ?>#he-sinh-thai">Hệ sinh thái</a>
     </div>
     <div>
-      <h4>Sản phẩm</h4>
-      <a href="<?= e(url('/')) ?>#san-pham">GAI.A Daily</a>
-      <a href="<?= e(url('/')) ?>#san-pham">GAI.A Healthy</a>
-      <a href="<?= e(url('/')) ?>#san-pham">GAI.A Kid</a>
+      <h4>Công nghệ</h4>
+      <a href="<?= e(url('/')) ?>#vi-chat">Khoáng hữu cơ</a>
+      <a href="<?= e(url('/')) ?>#cong-nghe">Làm giàu khoáng thực vật</a>
+      <a href="<?= e(url('/')) ?>#nguyen-lieu">Nguyên liệu và kiểm nghiệm</a>
     </div>
     <div>
       <h4>Thông tin khác</h4>

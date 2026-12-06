@@ -7,8 +7,8 @@ if ($ogimg && !preg_match('#^https?://#', $ogimg) && isset($_SERVER['HTTP_HOST']
 $isHome = !empty($isHome);
 $nav = [
     'cau-chuyen'   => 'Câu chuyện',
+    'cong-nghe'    => 'Công nghệ',
     'he-sinh-thai' => 'Hệ sinh thái',
-    'san-pham'     => 'Sản phẩm',
     'cong-dong'    => 'Cộng đồng',
 ];
 ?><!doctype html>
