@@ -102,19 +102,21 @@ function sec_title(string $title, string $more = '', string $href = ''): void {
       <h2>Gánh nặng kép dinh dưỡng người Việt</h2>
       <p>“Con hồng cháu lạc”: những tồn tại về dinh dưỡng và sức khỏe mà mỗi gia đình Việt đều có thể gặp.</p>
     </header>
-    <div class="need">
-      <article class="need__card reveal">
-        <h3><svg class="ic"><use href="#i-drop"/></svg>Dinh dưỡng</h3>
+    <div class="burden reveal">
+      <div class="burden__side burden__side--l">
+        <h3>Dinh dưỡng</h3>
         <ul><li>Suy dinh dưỡng thấp còi</li><li>Thừa cân, béo phì</li><li>Thiếu vi chất dinh dưỡng</li><li>Sức đề kháng kém</li></ul>
-      </article>
-      <article class="need__card reveal">
-        <h3><svg class="ic"><use href="#i-heart"/></svg>Sức khỏe</h3>
-        <ul><li>Tuổi thọ cao nhưng tuổi khỏe mạnh thấp</li><li>Gánh nặng bệnh không lây nhiễm</li><li>Trẻ em: thấp còi, bệnh hô hấp, tiêu hóa, sâu răng</li><li>Áp lực học tập, lo âu ở trẻ</li></ul>
-      </article>
-      <article class="need__card need__card--why reveal">
-        <h3><svg class="ic"><use href="#i-compass"/></svg>Vấn đề là</h3>
-        <ul><li>Lối sống, thói quen ăn uống <b>khó thay đổi</b></li><li>Môi trường ô nhiễm, dùng nhiều thuốc tây, thực phẩm thiếu khoáng dẫn tới <b>thiếu hụt vi chất, đặc biệt là khoáng vi lượng</b></li></ul>
-      </article>
+      </div>
+      <div class="burden__hub"><span>Dinh dưỡng Việt Nam</span><b>Gánh nặng kép</b><span>sức khỏe người Việt</span></div>
+      <div class="burden__side burden__side--r">
+        <h3>Sức khỏe</h3>
+        <ul><li>Tuổi thọ cao, tuổi khỏe mạnh thấp</li><li>Gánh nặng bệnh không lây nhiễm</li><li>Trẻ em: thấp còi, bệnh hô hấp, tiêu hóa, sâu răng</li><li>Trẻ lo âu, áp lực học tập</li></ul>
+      </div>
+    </div>
+    <div class="why">
+      <h3 class="why__t reveal">Vấn đề là</h3>
+      <p class="why__i reveal"><svg class="ic"><use href="#i-people"/></svg><span>Lối sống, thói quen ăn uống <b>khó thay đổi</b></span></p>
+      <p class="why__i reveal"><svg class="ic"><use href="#i-drop"/></svg><span>Môi trường ô nhiễm, dùng nhiều thuốc tây, thực phẩm thiếu khoáng dẫn tới <b>thiếu hụt vi chất, đặc biệt là khoáng vi lượng</b></span></p>
     </div>
     <p class="solve reveal"><span>Giải pháp</span><b>Khoáng vi lượng sinh học · Vi chất · Hoạt chất tự nhiên</b></p>
   </div>
@@ -198,9 +200,18 @@ function sec_title(string $title, string $more = '', string $href = ''): void {
   <div class="wrap">
     <?php sec_title('Nguyên liệu và kiểm nghiệm'); ?>
     <div class="mats">
-      <article class="mat reveal"><span class="mat__tag">TCCS 03:2025/PBN</span><h3>Bột mầm đậu giàu vi chất</h3><p>Hỗn hợp vitamin nhóm B và khoáng vi lượng (sắt, kẽm), sản xuất bằng công nghệ làm giàu khoáng thực vật.</p></article>
-      <article class="mat mat--fe reveal"><span class="mat__el">Fe</span><h3>Bột mầm đậu đỏ giàu sắt</h3><p>Hàm lượng sắt <b>0,70%</b> theo kết quả kiểm nghiệm.</p></article>
-      <article class="mat mat--zn reveal"><span class="mat__el">Zn</span><h3>Bột mầm đậu xanh giàu kẽm</h3><p>Hàm lượng kẽm <b>1,66%</b> theo kết quả kiểm nghiệm.</p></article>
+      <article class="mat mat--mix reveal">
+        <div class="mat__stage"><span class="pile"></span><span class="mat__el">B</span></div>
+        <div class="mat__body"><span class="mat__tag">TCCS 03:2025/PBN</span><h3>Bột mầm đậu giàu vi chất</h3><p>Hỗn hợp vitamin nhóm B và khoáng vi lượng (sắt, kẽm), sản xuất bằng công nghệ làm giàu khoáng thực vật.</p></div>
+      </article>
+      <article class="mat mat--fe reveal">
+        <div class="mat__stage"><span class="pile"></span><span class="mat__el">Fe</span></div>
+        <div class="mat__body"><span class="mat__tag">Giàu sắt</span><h3>Bột mầm đậu đỏ</h3><p>Hàm lượng sắt <b>0,70%</b> theo kết quả kiểm nghiệm.</p></div>
+      </article>
+      <article class="mat mat--zn reveal">
+        <div class="mat__stage"><span class="pile"></span><span class="mat__el">Zn</span></div>
+        <div class="mat__body"><span class="mat__tag">Giàu kẽm</span><h3>Bột mầm đậu xanh</h3><p>Hàm lượng kẽm <b>1,66%</b> theo kết quả kiểm nghiệm.</p></div>
+      </article>
     </div>
     <div class="lab reveal">
       <svg class="ic"><use href="#i-check"/></svg>
@@ -211,7 +222,7 @@ function sec_title(string $title, string $more = '', string $href = ''): void {
 </section>
 
 <!-- HỆ SINH THÁI -->
-<section class="sec sec--tint" id="he-sinh-thai">
+<section class="sec" id="he-sinh-thai">
   <div class="wrap">
     <?php sec_title('Hệ sinh thái'); ?>
     <p class="eco__lead reveal">Ba mắt xích, một vòng tuần hoàn: từ triết lý dinh dưỡng, đến nghiên cứu và sản xuất, rồi đến cộng đồng khỏe mạnh.</p>
