@@ -65,18 +65,18 @@ function sec_title(string $title, string $more = '', string $href = ''): void {
   <div class="wrap duo">
     <div class="duo__col">
       <?php sec_title('Triết lý – Sứ mệnh'); ?>
-      <figure class="story__img reveal"><img src="<?= e(url('assets/gia-dinh.jpg')) ?>" alt="Gia đình vui vẻ giữa thiên nhiên xanh" loading="lazy"></figure>
-      <blockquote class="story__quote reveal">“Vì một cộng đồng khỏe mạnh bằng trí tuệ thảo dược Việt.”<cite>— Phúc Việt Group Founder</cite></blockquote>
+      <blockquote class="story__quote reveal"><svg class="story__mark" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V22C0 9 7 2 19 0l2 5c-7 2-10 7-10 13h9v18H0Zm27 0V22C27 9 34 2 46 0l2 5c-7 2-10 7-10 13h9v18H27Z"/></svg>“Chúng tôi không chỉ làm công nghệ, chúng tôi đang kiến tạo một lộ trình hồi sinh từ cấp độ tế bào. Vì một cộng đồng khỏe mạnh bằng trí tuệ thảo dược Việt.”<cite>— Phúc Việt Group Founder</cite></blockquote>
       <p class="reveal">“Thân thiện môi trường” là mối quan hệ mềm mại giữa con người với vũ trụ: vừa uống một ly trà sữa có hương và màu nguồn gốc tự nhiên, vừa đồng nhịp với vũ trụ nhờ nguyên liệu tự nhiên.</p>
       <a href="#he-sinh-thai" class="btn reveal">Xem thêm <svg class="ic"><use href="#i-arrow"/></svg></a>
     </div>
     <div class="duo__col" id="gia-tri">
-      <?php sec_title('Giá trị cốt lõi'); ?>
+      <?php sec_title('05 giá trị cốt lõi'); ?>
+      <p class="vsub reveal">Công ty CP Dinh dưỡng Y học Plant Based</p>
       <ol class="vlist">
         <li class="reveal"><svg class="ic"><use href="#i-leaf"/></svg><div><h3>Dưỡng chất tự nhiên chất lượng cao</h3><p>Nguyên liệu 100% nguồn gốc thực vật, thuận tự nhiên.</p></div></li>
         <li class="reveal"><svg class="ic"><use href="#i-sun"/></svg><div><h3>Hệ sinh thái dinh dưỡng công nghệ Quang Sinh</h3><p>Ứng dụng ánh sáng sinh học vào dinh dưỡng.</p></div></li>
         <li class="reveal"><svg class="ic"><use href="#i-mineral"/></svg><div><h3>Công nghệ tạo khoáng thực vật</h3><p>Khoáng chất thiết yếu ở dạng thực vật.</p></div></li>
-        <li class="reveal"><svg class="ic"><use href="#i-cycle"/></svg><div><h3>Vườn tuần hoàn thuận tự nhiên</h3><p>Canh tác tuần hoàn, thuận theo tự nhiên.</p></div></li>
+        <li class="reveal"><svg class="ic"><use href="#i-cycle"/></svg><div><h3>Công nghệ Vườn tuần hoàn thuận tự nhiên</h3><p>Canh tác tuần hoàn, thuận theo tự nhiên.</p></div></li>
         <li class="reveal"><svg class="ic"><use href="#i-dna"/></svg><div><h3>Dẫn lối từ vườn đến sức khỏe tế bào</h3><p>Một hành trình liền mạch, từ khu vườn tới từng tế bào.</p></div></li>
       </ol>
     </div>
@@ -84,13 +84,15 @@ function sec_title(string $title, string $more = '', string $href = ''): void {
 </section>
 
 <!-- BĂNG RÔN -->
-<section class="band" aria-label="Thân thiện · Bản địa · Khoa học">
+<section class="band" aria-label="Phong cách GAI.A">
   <div class="wrap band__in">
-    <p class="band__big reveal"><span>Dưỡng chất</span><b>XANH</b></p>
+    <p class="band__big reveal"><span>Phong cách</span><b>GAI.A</b></p>
     <ul class="band__list reveal">
-      <li><svg class="ic"><use href="#i-heart"/></svg><b>Thân thiện</b><span>Lành tính với cơ thể và đời sống hằng ngày</span></li>
+      <li><svg class="ic"><use href="#i-heart"/></svg><b>Thân thiện</b><span>Lành tính với cơ thể và môi trường</span></li>
       <li><svg class="ic"><use href="#i-leaf"/></svg><b>Bản địa</b><span>Trí tuệ thảo dược Việt</span></li>
-      <li><svg class="ic"><use href="#i-dna"/></svg><b>Khoa học</b><span>Đi từ gene, tế bào đến sản phẩm</span></li>
+      <li><svg class="ic"><use href="#i-vase"/></svg><b>Vintage</b><span>Mộc mạc, gợi nét xưa gần gũi</span></li>
+      <li><svg class="ic"><use href="#i-dna"/></svg><b>Khoa học</b><span>Đi từ gene, tế bào đến sản xuất sản phẩm</span></li>
+      <li><svg class="ic"><use href="#i-check"/></svg><b>Chủ động</b><span>Chăm sóc sức khỏe, phòng bệnh</span></li>
     </ul>
   </div>
 </section>
@@ -107,7 +109,7 @@ function sec_title(string $title, string $more = '', string $href = ''): void {
       $products = [
         ['daily', 'Daily', 'Cho nhịp sống hằng ngày', 'Bổ sung vi chất, khoáng thiết yếu hằng ngày, giúp bù thiếu vi chất trong hoạt động hằng ngày. Hỗ trợ sự tập trung và trí nhớ.', 'Nhân viên văn phòng, người 13–60 tuổi cần sự tập trung trong công việc và trí nhớ, giảm stress.'],
         ['healthy', 'Healthy', 'Cho phục hồi và tuổi vàng', 'Bổ sung vi chất, khoáng thiết yếu cho người lớn tuổi, người đang điều trị và người cần phục hồi sức khỏe sau điều trị.', 'Người trên 60 tuổi, người đang điều trị bệnh phải dùng nhiều sản phẩm hóa dược, người cần phục hồi sức khỏe sau bệnh tật, và người trên 13 tuổi.'],
-        ['kid', 'Kid', 'Cho bé lớn khôn mỗi ngày', 'Bổ sung vi chất cho trẻ em, cung cấp đầy đủ dưỡng chất thiết yếu cho sự phát triển thể lực và não bộ, hỗ trợ tiêu hóa, ăn ngon, ngủ ngon.', 'Trẻ từ 6 tháng đến 12 tuổi.'],
+        ['kid', 'Kid', 'Cho bé lớn khôn mỗi ngày', 'Bổ sung vi chất cho trẻ em, cung cấp đầy đủ dưỡng chất thiết yếu cho sự phát triển thể lực và não bộ, hỗ trợ tiêu hóa, ăn ngon, ngủ ngon.', 'Trẻ từ 6 tháng đến 12 tuổi. Đồng hành cùng các nhóm cha mẹ học sinh, trường mầm non và tiểu học.'],
       ];
       foreach ($products as [$key, $name, $line, $desc, $for]): ?>
       <article class="prod prod--<?= $key ?> reveal">
@@ -135,33 +137,48 @@ function sec_title(string $title, string $more = '', string $href = ''): void {
 
 <!-- HỆ SINH THÁI -->
 <section class="sec sec--tint" id="he-sinh-thai">
-  <div class="wrap eco">
-    <div class="eco__copy">
-      <?php sec_title('Hệ sinh thái'); ?>
-      <p class="reveal">Ba mắt xích, một vòng tuần hoàn. Từ nghiên cứu, đến sản xuất, rồi đến cộng đồng — mỗi mắt xích giữ một vai trò, cùng hướng về sức khỏe chủ động.</p>
-      <ul class="stats reveal">
-        <li><b>3</b><span>Mắt xích trong hệ sinh thái</span></li>
-        <li><b>3</b><span>Công thức GAI.A cho từng độ tuổi</span></li>
-        <li><b>100%</b><span>Nguồn gốc thực vật</span></li>
-        <li><b>5</b><span>Giá trị cốt lõi</span></li>
-      </ul>
-      <ul class="goals reveal">
-        <li><svg class="ic"><use href="#i-check"/></svg>Nâng cao hệ miễn dịch, phục hồi chức năng</li>
-        <li><svg class="ic"><use href="#i-check"/></svg>Hỗ trợ cơ thể bằng vi chất dinh dưỡng</li>
-        <li><svg class="ic"><use href="#i-check"/></svg>Giúp cơ thể tự chữa lành, chăm sóc sức khỏe chủ động</li>
-      </ul>
-    </div>
-    <div class="orbit reveal" aria-label="Sơ đồ hệ sinh thái">
-      <div class="orbit__ring" aria-hidden="true"></div>
-      <div class="orbit__core"><svg class="ic"><use href="#i-leaf"/></svg><b>Phúc Bình</b><span>Holding</span></div>
-      <a class="orbit__node orbit__node--1" href="https://iart-si.com" target="_blank" rel="noopener">
-        <svg class="ic"><use href="#i-flask"/></svg><b>Triết lý dinh dưỡng</b><span>Viện nghiên cứu IART-SI ↗</span>
-      </a>
-      <div class="orbit__node orbit__node--2">
-        <svg class="ic"><use href="#i-sprout"/></svg><b>R&amp;D — Sản xuất</b><span>Công ty CP Dinh dưỡng Y học Plant Based</span>
+  <div class="wrap">
+    <?php sec_title('Hệ sinh thái'); ?>
+    <p class="eco__lead reveal">Ba mắt xích, một vòng tuần hoàn: từ triết lý dinh dưỡng, đến nghiên cứu và sản xuất, rồi đến cộng đồng khỏe mạnh.</p>
+    <ol class="chain3">
+      <li class="reveal">
+        <a class="chain3__card" href="https://iart-si.com" target="_blank" rel="noopener">
+          <span class="chain3__img chain3__img--fit"><img src="<?= e(url('assets/triet-ly-dinh-duong.png')) ?>" alt="Sơ đồ dinh dưỡng học: chế độ ăn, gene và biểu hiện gene (nutrigenomics, epigenome)" loading="lazy"></span>
+          <b>Triết lý dinh dưỡng</b><span>Viện nghiên cứu IART-SI ↗</span>
+        </a>
+      </li>
+      <li class="reveal">
+        <div class="chain3__card">
+          <span class="chain3__img"><img src="<?= e(url('assets/he-sinh-thai.jpg')) ?>" alt="Không gian R&amp;D và sản xuất dinh dưỡng công nghệ" loading="lazy"></span>
+          <b>R&amp;D – Sản xuất</b><span>Công ty CP Dinh dưỡng Y học Plant Based</span>
+        </div>
+      </li>
+      <li class="reveal">
+        <div class="chain3__card">
+          <span class="chain3__img"><img src="<?= e(url('assets/gia-dinh.jpg')) ?>" alt="Gia đình khỏe mạnh giữa thiên nhiên" loading="lazy" style="object-position:center 30%"></span>
+          <b>Cộng đồng khỏe mạnh</b><span>Công ty Phúc Việt</span>
+        </div>
+      </li>
+    </ol>
+
+    <div class="model">
+      <div class="venn reveal" aria-label="Mô hình giải pháp thuận tự nhiên">
+        <div class="venn__c venn__c--top"><b>Nâng cao<br>miễn dịch</b><span>Phục hồi chức năng</span></div>
+        <div class="venn__c venn__c--left"><b>Vi chất<br>dinh dưỡng</b><span>Phòng bệnh, hỗ trợ phục hồi</span></div>
+        <div class="venn__c venn__c--right"><b>100%<br>thực vật</b><span>Nguồn gốc tự nhiên</span></div>
+        <span class="venn__core"><svg class="ic"><use href="#i-leaf"/></svg>Thuận<br>tự nhiên</span>
       </div>
-      <div class="orbit__node orbit__node--3">
-        <svg class="ic"><use href="#i-people"/></svg><b>Cộng đồng khỏe mạnh</b><span>Công ty Phúc Việt</span>
+      <div class="model__text reveal">
+        <span class="model__wm" aria-hidden="true">GAI.A</span>
+        <h3>Mô hình giải pháp<br>thuận tự nhiên</h3>
+        <p>Ba trụ cột gặp nhau ở một điểm chung: thuận theo tự nhiên. Từ đó, GAI.A hướng tới giải pháp giúp cơ thể tự chữa lành, bảo vệ – chăm sóc sức khỏe chủ động cho mỗi cá nhân và cộng đồng.</p>
+        <ul class="model__stats">
+          <li><b>3</b>mắt xích</li>
+          <li><b>3</b>công thức</li>
+          <li><b>100%</b>thực vật</li>
+          <li><b>5</b>giá trị</li>
+        </ul>
+        <a href="#san-pham" class="model__btn">Xem sản phẩm <span aria-hidden="true">»</span></a>
       </div>
     </div>
   </div>
